@@ -1,0 +1,26 @@
+#include <string>
+#include <string_view>
+#include <unordered_map>
+#include <vector>
+
+using namespace std;
+
+class Solution {
+public:
+    string kthDistinct(vector<string>& arr, int k) {
+        unordered_map<string_view, int> freq;
+        freq.reserve(arr.size());
+
+        for (const string& s : arr) {
+            ++freq[s];
+        }
+
+        for (const string& s : arr) {
+            if (freq[s] == 1 && --k == 0) {
+                return s;
+            }
+        }
+
+        return "";
+    }
+};
